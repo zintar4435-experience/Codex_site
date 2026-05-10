@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru" data-style="blueprint">
+<head>
+<meta charset="utf-8" />
+<title>Codex of Mortals — Codex of…</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="assets/logo.png" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Codex&nbsp;of…</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="heroes.html">Heroes</a>
+      <a href="mortals.html">Mortals</a>
+      <a href="dust.html">Dust</a>
+      <a href="paragraphs.html">Параграфы</a>
+      <a href="news.html">Новости</a>
+    </nav>
+  </div>
+</header>
+
+<div class="read-prog"><div></div></div>
+
+<main class="shell">
+
+  <header class="page-head">
+    <div>
+      <div class="crumbs"><a href="index.html">Главная</a> &nbsp;/&nbsp; Vol&nbsp;II</div>
+      <h1><span class="num">VOL · II</span> Codex of Mortals</h1>
+      <p style="color:var(--paper-dim); margin-top:10px; max-width: 60ch;">
+        Редакция о выдающихся, но не всесильных. Персонажи могут многое, но за всё нужно платить. Цена решений становится частью механики.
+      </p>
+    </div>
+    <div class="page-meta">
+      <div>REV · 0.4</div>
+      <div>05 ГЛАВ</div>
+      <div>~32 МИН ЧТЕНИЯ</div>
+    </div>
+  </header>
+
+  <div class="rules-grid">
+
+    <aside class="toc" aria-label="Содержание">
+      <h4>Содержание</h4>
+      <ol>
+        <li><a href="#scope">Сфера и тон</a></li>
+        <li><a href="#characters">Создание персонажа</a></li>
+        <li><a href="#price">Цена силы</a></li>
+        <li><a href="#checks">Проверки и риск</a></li>
+        <li><a href="#wounds">Раны и истощение</a></li>
+        <li><a href="#bonds">Связи</a></li>
+        <li><a href="#advancement">Развитие</a></li>
+      </ol>
+    </aside>
+
+    <article class="content">
+
+      <section id="scope">
+        <h2><span class="num">§ 1</span> Сфера и тон</h2>
+        <p><b>Mortals</b> — серединная редакция. Здесь нет уверенности в успехе, но есть пространство для мастерства. Персонажи делают то, чего другие не могут — но платят временем, репутацией, телом или душой.</p>
+        <div class="note" data-tag="ПРИНЦИП">
+          Сила <i>Mortals</i> — это всегда обмен. Ничего не даётся бесплатно, но всё достижимо.
+        </div>
+      </section>
+
+      <section id="characters">
+        <h2><span class="num">§ 2</span> Создание персонажа</h2>
+        <p>Заполните <b>лист персонажа</b> по схеме:</p>
+        <table class="schematic">
+          <thead><tr><th>Поле</th><th>Что вписать</th></tr></thead>
+          <tbody>
+            <tr><td>Грани</td><td>Тело, Воля, Хитрость — раздайте <span class="mono">+2 / +1 / 0 / −1</span></td></tr>
+            <tr><td>Призвание</td><td>Кем вы стали и как этому учились (одна фраза)</td></tr>
+            <tr><td>Дар</td><td>Что вы умеете лучше других — с условием</td></tr>
+            <tr><td>Долг</td><td>Кому или чему вы обязаны</td></tr>
+            <tr><td>Шрам</td><td>Чему вас научила прошлая боль</td></tr>
+          </tbody>
+        </table>
+        <p>Шрам и долг — не флавор. Они работают как механика (см. § 3 и § 6).</p>
+      </section>
+
+      <section id="price">
+        <h2><span class="num">§ 3</span> Цена силы</h2>
+        <p>Когда вы используете <b>Дар</b>, ведущий объявляет <b>цену</b> до броска. Цена — это не штраф, а часть условия:</p>
+        <ul>
+          <li><b>Время</b> — действие занимает дольше, и сцена движется без вас.</li>
+          <li><b>След</b> — кто-то узнает, что вы здесь были.</li>
+          <li><b>Истощение</b> — заполняется деление в часах истощения (см. § 5).</li>
+          <li><b>Связь</b> — вы тратите одну свою связь.</li>
+        </ul>
+        <p>Если игрок не хочет платить — Дар не применяется, действие проходит как обычная проверка.</p>
+      </section>
+
+      <section id="checks">
+        <h2><span class="num">§ 4</span> Проверки и риск</h2>
+        <p>Бросок <span class="mono">2d6</span> + грань. Пороги отличаются от <i>Heroes</i> — в <i>Mortals</i> провал значит провал.</p>
+        <table class="schematic">
+          <thead><tr><th>Сумма</th><th>Исход</th></tr></thead>
+          <tbody>
+            <tr><td>11+</td><td>Чистый успех.</td></tr>
+            <tr><td>8–10</td><td>Успех, но ведущий выбирает осложнение или цену.</td></tr>
+            <tr><td>5–7</td><td>Частичный исход: что-то получилось, что-то нет.</td></tr>
+            <tr><td>4–</td><td>Провал. Сцена становится хуже.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="wounds">
+        <h2><span class="num">§ 5</span> Раны и истощение</h2>
+        <p>У персонажа двое часов: <b>Тело</b> (4 деления) и <b>Душа</b> (4 деления). Заполнение каждого — отдельная угроза.</p>
+        <ul>
+          <li><b>Тело</b> заполняется ранами, ядом, голодом. Полное — персонаж выходит из строя.</li>
+          <li><b>Душа</b> заполняется ценой Даров, страхом, утратой. Полное — персонаж теряет одну Связь и должен переписать Шрам.</li>
+        </ul>
+        <div class="note warn" data-tag="ОПАСНОСТЬ">
+          В <i>Mortals</i> можно умереть. Это часть редакции. Если этого не должно быть — играйте в <i>Heroes</i>.
+        </div>
+      </section>
+
+      <section id="bonds">
+        <h2><span class="num">§ 6</span> Связи</h2>
+        <p>Связь — это другой персонаж (свой или ведущий), к которому персонаж имеет конкретное чувство. Запишите три связи на старте. Их можно <b>сжечь</b>, чтобы:</p>
+        <ul>
+          <li>Перебросить любой кубик.</li>
+          <li>Внести в сцену помощь от человека, к которому относится связь.</li>
+          <li>Снять одно деление с часов Души.</li>
+        </ul>
+        <p>Сожжённая связь восстанавливается через сцену взаимодействия с тем человеком — или заменяется новой.</p>
+      </section>
+
+      <section id="advancement">
+        <h2><span class="num">§ 7</span> Развитие</h2>
+        <p>Развитие в <i>Mortals</i> идёт через <b>заголовки глав</b>. В конце арки игрок выбирает один из трёх вариантов:</p>
+        <ol>
+          <li>Подняться: +1 к одной грани (макс. <span class="mono">+3</span>).</li>
+          <li>Углубиться: новый Дар, привязанный к существующему.</li>
+          <li>Перевернуть страницу: переписать Призвание, Долг или Шрам в свете того, что произошло.</li>
+        </ol>
+      </section>
+
+      <nav class="pager" aria-label="Навигация по томам">
+        <a href="heroes.html" class="prev">
+          <span class="dir">← Назад</span>
+          <span class="ttl">Vol I — Codex of Heroes</span>
+        </a>
+        <a href="dust.html" class="next">
+          <span class="dir">Дальше →</span>
+          <span class="ttl">Vol III — Codex of Dust</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <span>Codex&nbsp;of&nbsp;Mortals · Vol&nbsp;II</span>
+  <span>Rev. 0.4 / May&nbsp;2026</span>
+  <span><a href="index.html">К указателю</a></span>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

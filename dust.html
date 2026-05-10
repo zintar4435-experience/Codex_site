@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru" data-style="blueprint">
+<head>
+<meta charset="utf-8" />
+<title>Codex of Dust — Codex of…</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="assets/logo.png" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Codex&nbsp;of…</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="heroes.html">Heroes</a>
+      <a href="mortals.html">Mortals</a>
+      <a href="dust.html">Dust</a>
+      <a href="paragraphs.html">Параграфы</a>
+      <a href="news.html">Новости</a>
+      <button class="tweaks-btn" type="button" title="Настройки стиля" aria-label="Настройки стиля">◇</button>
+    </nav>
+  </div>
+</header>
+
+<div class="read-prog"><div></div></div>
+
+<main class="shell">
+
+  <header class="page-head">
+    <div>
+      <div class="crumbs"><a href="index.html">Главная</a> &nbsp;/&nbsp; Vol&nbsp;III</div>
+      <h1><span class="num">VOL · III</span> Codex of Dust</h1>
+      <p style="color:var(--paper-dim); margin-top:10px; max-width: 60ch;">
+        Самая жёсткая редакция движка. Никакой брони сюжета, никаких поблажек. Персонажи — обычные смертные в мире, которому всё равно.
+      </p>
+    </div>
+    <div class="page-meta">
+      <div>REV · 0.4</div>
+      <div>03 ГЛАВЫ</div>
+      <div>~18 МИН ЧТЕНИЯ</div>
+    </div>
+  </header>
+
+  <div class="rules-grid">
+
+    <aside class="toc" aria-label="Содержание">
+      <h4>Содержание</h4>
+      <ol>
+        <li><a href="#tone">Тон редакции</a></li>
+        <li><a href="#characters">Лист пыли</a></li>
+        <li><a href="#mechanics">Проверки и смерть</a></li>
+      </ol>
+    </aside>
+
+    <article class="content">
+
+      <section id="tone">
+        <h2><span class="num">§ 1</span> Тон редакции</h2>
+        <p><b>Dust</b> — про усталость, мелкие ставки, долгий путь и редкие победы. Это не "хоррор" в обычном смысле — это редакция, в которой персонаж может умереть от глупой причины, и это будет считаться валидной концовкой.</p>
+        <div class="note warn" data-tag="ПРЕДУПРЕЖДЕНИЕ">
+          Если ведущий и игроки не договорились играть в <i>Dust</i> — не играйте в <i>Dust</i>. В этой редакции защиты сюжетом нет.
+        </div>
+        <h3>Чего здесь нет</h3>
+        <ul>
+          <li>Героических способностей.</li>
+          <li>Очков судьбы и перебросов.</li>
+          <li>Возможности «спасти сцену» одним удачным броском.</li>
+        </ul>
+      </section>
+
+      <section id="characters">
+        <h2><span class="num">§ 2</span> Лист пыли</h2>
+        <p>В <i>Dust</i> персонаж — это шесть строк:</p>
+        <table class="schematic">
+          <thead><tr><th>Строка</th><th>Описание</th></tr></thead>
+          <tbody>
+            <tr><td>Имя</td><td>Тот, кем вас знают.</td></tr>
+            <tr><td>Ремесло</td><td>Чем вы зарабатываете на хлеб.</td></tr>
+            <tr><td>Привычка</td><td>То, что у вас получается без усилий.</td></tr>
+            <tr><td>Слабость</td><td>То, в чём вы регулярно проваливаетесь.</td></tr>
+            <tr><td>Имущество</td><td>Три предмета. Больше нет.</td></tr>
+            <tr><td>Что вас держит</td><td>Одна причина не сдаваться.</td></tr>
+          </tbody>
+        </table>
+        <p>Никаких граней, никаких чисел. Игра идёт через эти строки.</p>
+      </section>
+
+      <section id="mechanics">
+        <h2><span class="num">§ 3</span> Проверки и смерть</h2>
+        <p>Каждая проверка — это один <span class="mono">d6</span>:</p>
+        <table class="schematic">
+          <thead><tr><th>Кубик</th><th>Исход</th></tr></thead>
+          <tbody>
+            <tr><td>6</td><td>Получилось.</td></tr>
+            <tr><td>4–5</td><td>Получилось, но что-то пошло не так.</td></tr>
+            <tr><td>2–3</td><td>Не получилось.</td></tr>
+            <tr><td>1</td><td>Не получилось, и сцена становится опасной.</td></tr>
+          </tbody>
+        </table>
+        <p>Если действие связано с <b>Привычкой</b> — бросьте 2d6 и возьмите больший. Если со <b>Слабостью</b> — возьмите меньший.</p>
+
+        <h3>Смерть</h3>
+        <p>В <i>Dust</i> нет хитов. Когда ведущий описывает удар, ранение, падение — игрок отвечает на один вопрос: <i>«Это его убивает?»</i></p>
+        <p>Если ответ «да» — персонаж умирает. Если ответ «ещё нет» — он получает <b>метку</b>. После третьей метки следующая опасность убивает без вопроса.</p>
+        <div class="note" data-tag="МЕТКИ">
+          Метки нельзя снять отдыхом. Только сценой, в которой персонаж <i>что-то теряет</i>, чтобы остаться в живых.
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Навигация по томам">
+        <a href="mortals.html" class="prev">
+          <span class="dir">← Назад</span>
+          <span class="ttl">Vol II — Codex of Mortals</span>
+        </a>
+        <a href="paragraphs.html" class="next">
+          <span class="dir">Дальше →</span>
+          <span class="ttl">Параграфы и дополнения</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <span>Codex&nbsp;of&nbsp;Dust · Vol&nbsp;III</span>
+  <span>Rev. 0.4 / May&nbsp;2026</span>
+  <span><a href="index.html">К указателю</a></span>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

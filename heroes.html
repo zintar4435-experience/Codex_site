@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru" data-style="blueprint">
+<head>
+<meta charset="utf-8" />
+<title>Codex of Heroes — Codex of…</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="assets/logo.png" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Codex&nbsp;of…</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="heroes.html">Heroes</a>
+      <a href="mortals.html">Mortals</a>
+      <a href="dust.html">Dust</a>
+      <a href="paragraphs.html">Параграфы</a>
+      <a href="news.html">Новости</a>
+      <button class="tweaks-btn" type="button" title="Настройки стиля" aria-label="Настройки стиля">◇</button>
+    </nav>
+  </div>
+</header>
+
+<div class="read-prog"><div></div></div>
+
+<main class="shell">
+
+  <header class="page-head">
+    <div>
+      <div class="crumbs"><a href="index.html">Главная</a> &nbsp;/&nbsp; Vol&nbsp;I</div>
+      <h1><span class="num">VOL · I</span> Codex of Heroes</h1>
+      <p style="color:var(--paper-dim); margin-top:10px; max-width: 60ch;">
+        Героическая редакция движка. Персонажи талантливы, авантюрны и почти всегда выходят победителями. Подходит для эпического повествования и быстрых сессий.
+      </p>
+    </div>
+    <div class="page-meta">
+      <div>REV · 0.4</div>
+      <div>04 ГЛАВЫ</div>
+      <div>~25 МИН ЧТЕНИЯ</div>
+    </div>
+  </header>
+
+  <div class="rules-grid">
+
+    <aside class="toc" aria-label="Содержание">
+      <h4>Содержание</h4>
+      <ol>
+        <li><a href="#what-is-it">Что это такое</a></li>
+        <li><a href="#core-loop">Игровой цикл</a></li>
+        <li><a href="#characters">Персонажи</a></li>
+        <li><a href="#checks">Проверки</a></li>
+        <li><a href="#combat">Конфликт</a></li>
+        <li><a href="#advancement">Развитие</a></li>
+      </ol>
+    </aside>
+
+    <article class="content">
+
+      <section id="what-is-it">
+        <h2><span class="num">§ 1</span> Что это такое</h2>
+        <p><b>Codex of Heroes</b> — лёгкая редакция модульного движка <i>Codex of…</i>. Здесь персонажи — герои с большой буквы: им везёт, у них получается, опасности не уничтожают, а закаляют.</p>
+        <p>Редакция оптимизирована под короткие сессии и кампании, в которых ставка не на выживание, а на драматический выбор и зрелищные сцены.</p>
+        <div class="note" data-tag="ПРИНЦИП">
+          Если вы не уверены в исходе — пусть выйдет красиво. Это <i>Heroes</i>, не <i>Dust</i>.
+        </div>
+      </section>
+
+      <section id="core-loop">
+        <h2><span class="num">§ 2</span> Игровой цикл</h2>
+        <ol>
+          <li>Ведущий описывает сцену.</li>
+          <li>Игрок заявляет действие и цель.</li>
+          <li>Если исход однозначен — действие просто происходит.</li>
+          <li>Если есть риск или интрига — бросается проверка (см. § 4).</li>
+          <li>Сцена продолжается с учётом последствий.</li>
+        </ol>
+        <p>Ведущий не «соревнуется» с игроками. Его инструмент — последствия, а не отказ.</p>
+      </section>
+
+      <section id="characters">
+        <h2><span class="num">§ 3</span> Персонажи</h2>
+        <p>Персонаж описан тремя <b>гранями</b> (Тело, Воля, Хитрость) и двумя <b>чертами</b> — короткими фразами, описывающими, чем герой выделяется.</p>
+
+        <table class="schematic">
+          <thead><tr><th>Грань</th><th>Описание</th><th>Старт</th></tr></thead>
+          <tbody>
+            <tr><td>Тело</td><td>Сила, ловкость, выносливость, рукопашная.</td><td>+2 / +1 / 0</td></tr>
+            <tr><td>Воля</td><td>Стойкость, харизма, дар, чутьё.</td><td>+2 / +1 / 0</td></tr>
+            <tr><td>Хитрость</td><td>Знания, ремесло, обман, точность.</td><td>+2 / +1 / 0</td></tr>
+          </tbody>
+        </table>
+
+        <p>Распределите значения <span class="mono">+2 / +1 / 0</span> между гранями. Этого достаточно — остальное даст история.</p>
+      </section>
+
+      <section id="checks">
+        <h2><span class="num">§ 4</span> Проверки</h2>
+        <p>Бросьте <span class="mono">2d6</span> и прибавьте подходящую грань. Сравните с порогом ведущего:</p>
+        <table class="schematic">
+          <thead><tr><th>Сумма</th><th>Исход</th></tr></thead>
+          <tbody>
+            <tr><td>10+</td><td>Успех. Делайте то, что хотели.</td></tr>
+            <tr><td>7–9</td><td>Успех с осложнением: ведущий вводит цену или ход событий.</td></tr>
+            <tr><td>6–</td><td>Сцена разворачивается не в вашу пользу — но герой не падает.</td></tr>
+          </tbody>
+        </table>
+        <div class="note" data-tag="ОТЛИЧИЕ">
+          В <i>Heroes</i> провал почти никогда не значит «не получилось». Чаще — «получилось, но дорого».
+        </div>
+      </section>
+
+      <section id="combat">
+        <h2><span class="num">§ 5</span> Конфликт</h2>
+        <p>Конфликт — это серия проверок против общей цели сцены. У ведущего вместо HP — <b>часы</b> на 4, 6 или 8 делений. Каждый осложнённый исход (7–9) или провал заполняет одно деление.</p>
+        <ul>
+          <li><b>Часы 4</b> — стычка, разговор под давлением, погоня по крышам.</li>
+          <li><b>Часы 6</b> — серьёзный бой, дуэль, переговоры с поднятыми ставками.</li>
+          <li><b>Часы 8</b> — ключевая сцена сессии, финал арки.</li>
+        </ul>
+        <p>Когда часы заполняются — сцена разрешается в пользу ведущего. Если игроки достигают цели раньше — в пользу героев.</p>
+      </section>
+
+      <section id="advancement">
+        <h2><span class="num">§ 6</span> Развитие</h2>
+        <p>В конце сессии каждый игрок отвечает на три вопроса. За каждое «да» — одна <b>веха</b>:</p>
+        <ul>
+          <li>Я открыл что-то новое о мире или о персонаже?</li>
+          <li>Я сделал выбор, в котором было что терять?</li>
+          <li>Я помог другому персонажу выйти из трудной сцены?</li>
+        </ul>
+        <p>Три вехи дают новую черту, четвёртую грань или повышение существующей до <span class="mono">+3</span> (максимум).</p>
+      </section>
+
+      <nav class="pager" aria-label="Навигация по томам">
+        <a href="index.html" class="prev">
+          <span class="dir">← Назад</span>
+          <span class="ttl">К указателю</span>
+        </a>
+        <a href="mortals.html" class="next">
+          <span class="dir">Дальше →</span>
+          <span class="ttl">Vol II — Codex of Mortals</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <span>Codex&nbsp;of&nbsp;Heroes · Vol&nbsp;I</span>
+  <span>Rev. 0.4 / May&nbsp;2026</span>
+  <span><a href="index.html">К указателю</a></span>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

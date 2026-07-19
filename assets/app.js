@@ -1,6 +1,5 @@
 /* CODEX OF... — shared client logic
    - tweaks panel (style + accent variants), persisted in localStorage
-   - tweaks toggle button in topbar
    - host edit-mode protocol so the toolbar toggle drives the panel
    - sticky-TOC active-link tracking
    - reading progress bar
@@ -113,21 +112,34 @@
       if(panel) panel.classList.remove("open");
     }
   });
+  // announce after listener is in place
   try{ window.parent.postMessage({type: "__edit_mode_available"}, "*"); }catch(e){}
 
-  /* ---------- DOMContentLoaded: nav, TOC, progress, tweaks button ---------- */
+  /* ---------- prefetch internal pages for instant navigation ---------- */
+  const prefetched = new Set();
+  function prefetch(href){
+    if(!href || prefetched.has(href)) return;
+    if(!/\.html($|[#?])/.test(href) && !href.endsWith("/")) return;
+    prefetched.add(href);
+    const l = document.createElement("link");
+    l.rel = "prefetch"; l.href = href; l.as = "document";
+    document.head.appendChild(l);
+  }
+  // on hover/touch, prefetch the link under the pointer
+  document.addEventListener("pointerover", (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if(a && a.origin === location.origin) prefetch(a.getAttribute("href"));
+  }, { passive: true });
+  // in idle time, prefetch all nav targets
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 400));
+  idle(() => {
+    document.querySelectorAll('nav.nav a[href]').forEach(a => prefetch(a.getAttribute("href")));
+  });
+
+  /* ---------- mark current nav link ---------- */
   document.addEventListener("DOMContentLoaded", () => {
 
-    /* mark current nav link */
-    const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-    document.querySelectorAll("nav.nav a").forEach(a => {
-      const href = (a.getAttribute("href") || "").toLowerCase();
-      if(href === here || (here === "" && href === "index.html")) {
-        a.setAttribute("aria-current", "page");
-      }
-    });
-
-    /* tweaks toggle button */
+    /* tweaks toggle button in topbar */
     const tweaksBtn = document.querySelector(".tweaks-btn");
     if(tweaksBtn){
       tweaksBtn.addEventListener("click", () => {
@@ -137,33 +149,64 @@
       });
     }
 
-    /* TOC active-section tracking */
+    const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    document.querySelectorAll("nav.nav a").forEach(a => {
+      const href = (a.getAttribute("href") || "").toLowerCase();
+      if(href === here || (here === "" && href === "index.html")) {
+        a.setAttribute("aria-current", "page");
+      }
+    });
+
+    /* ---------- TOC active-section tracking ---------- */
     const toc = document.querySelector(".toc");
     if(toc){
       const links = [...toc.querySelectorAll('a[href^="#"]')];
-      const ids = links.map(a => a.getAttribute("href").slice(1)).filter(Boolean);
-      const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
+      const sections = links
+        .map(a => document.getElementById(a.getAttribute("href").slice(1)))
+        .filter(Boolean);
       const setActive = (id) => {
         links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#"+id));
       };
-      const io = new IntersectionObserver((entries) => {
-        const visible = entries.filter(e => e.isIntersecting)
-          .sort((a,b) => a.target.getBoundingClientRect().top - b.target.getBoundingClientRect().top);
-        if(visible[0]) setActive(visible[0].target.id);
-      }, { rootMargin: "-15% 0px -70% 0px", threshold: 0 });
-      sections.forEach(s => io.observe(s));
+      // deterministic: the active section is the last one whose top has
+      // crossed a line ~30% down the viewport
+      const pick = () => {
+        const line = window.innerHeight * 0.3;
+        let current = sections[0];
+        for(const s of sections){
+          if(s.getBoundingClientRect().top <= line) current = s;
+          else break;
+        }
+        // near page bottom, force the last section active
+        const h = document.documentElement;
+        if(h.scrollTop + h.clientHeight >= h.scrollHeight - 2){
+          current = sections[sections.length - 1];
+        }
+        if(current) setActive(current.id);
+      };
+      let ticking = false;
+      const onScroll = () => {
+        if(!ticking){ ticking = true; requestAnimationFrame(() => { ticking = false; pick(); }); }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      pick();
     }
 
-    /* reading progress bar */
+    /* ---------- reading progress bar ---------- */
     const prog = document.querySelector(".read-prog > div");
     if(prog){
+      let ticking = false;
       const update = () => {
+        ticking = false;
         const h = document.documentElement;
         const max = h.scrollHeight - h.clientHeight;
         const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
         prog.style.width = pct + "%";
       };
-      window.addEventListener("scroll", update, { passive: true });
+      const onScroll = () => {
+        if(!ticking){ ticking = true; requestAnimationFrame(update); }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
       update();
     }
   });

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ru" data-style="blueprint">
+<head>
+<meta charset="utf-8" />
+<title>Калькулятор броска — Codex of…</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="assets/logo-sm.png" />
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+/* page-local: calculator layout on top of the site stylesheet */
+.calc-layout{
+  display: grid; gap: 20px;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  margin-top: 8px;
+}
+.calc-col{ display:flex; flex-direction:column; gap: 20px; min-width: 0; }
+.calc-panel{
+  position: relative;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  padding: 20px 22px;
+  min-width: 0;
+}
+.calc-panel .ptitle{
+  font-family: var(--font-mono);
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--paper-dim); margin: 0 0 16px;
+}
+.calc-controls{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.calc-field{ display:flex; flex-direction:column; gap: 7px; }
+.calc-field > label{
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.calc-hint{ font-size: 11.5px; color: var(--paper-dim); opacity:.75; }
+.stepper{ display:flex; align-items:center; gap: 10px; }
+.stepper button{
+  width: 32px; height: 32px;
+  border: 1px solid var(--line); background: transparent;
+  color: var(--paper); font-size: 16px; line-height: 1; cursor: pointer;
+  font-family: var(--font-mono);
+  transition: color .15s, border-color .15s;
+}
+.stepper button:hover{ border-color: var(--gold); color: var(--gold); }
+.stepper .val{
+  width: 42px; text-align: center;
+  font-family: var(--font-mono); font-size: 22px; font-weight: 700;
+  color: var(--paper);
+}
+.calc-field select, .calc-field input[type=number]{
+  background: var(--ink); color: var(--paper);
+  border: 1px solid var(--line); border-radius: 0;
+  height: 36px; padding: 0 10px; font-size: 14px; width: 100%;
+  font-family: var(--font-sans);
+}
+.calc-field select:focus, .calc-field input[type=number]:focus{
+  outline: none; border-color: var(--gold);
+}
+.difffield{ margin-top: 18px; }
+.presets{ display:flex; flex-wrap:wrap; gap: 6px; margin-top: 8px; }
+.preset-btn{
+  font-family: var(--font-mono);
+  font-size: 11px; letter-spacing: .04em;
+  padding: 5px 10px; border: 1px solid var(--line);
+  background: transparent; color: var(--paper-dim); cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.preset-btn:hover{ border-color: var(--gold); color: var(--gold); }
+.preset-btn.active{ border-color: var(--gold); color: var(--gold); background: rgba(212,162,76,.08); }
+
+.result-num{ font-family: var(--font-mono); font-size: 46px; font-weight: 700; line-height: 1; color: var(--paper); }
+.rn-sm{ font-size: 34px; }
+.result-label{ font-size: 12.5px; color: var(--paper-dim); margin-top: 8px; }
+.result-meta{ font-size: 12.5px; color: var(--paper-dim); line-height: 1.6; margin-top: 2px; }
+.result-meta b{ color: var(--paper); font-weight: 600; font-family: var(--font-mono); }
+.zones{ margin-top: 14px; }
+.zonerow{ display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--rule); }
+.zonerow:first-child{ border-top:1px solid var(--rule); }
+.zonerow:last-child{ border-bottom:0; }
+.zdot{ width:9px; height:9px; flex:none; transform: rotate(45deg); }
+.zname{ flex:1; font-size:14px; color:var(--paper); min-width:0; }
+.zhint{ display:block; font-size:11.5px; color:var(--paper-dim); opacity:.8; margin-top:1px; }
+.zpct{ font-family:var(--font-mono); font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; color: var(--paper); }
+
+.racecard{ display:flex; align-items:center; gap:16px; }
+.racecard-sep{ margin-top:16px; padding-top:16px; border-top:1px solid var(--rule); }
+
+.memo{ font-size: 12.5px; color: var(--paper-dim); line-height: 1.55; }
+.memo p{ margin: 0 0 8px; }
+.memo p:last-child{ margin-bottom: 0; }
+.memo b{ color: var(--paper); font-weight: 600; }
+.skillgrid{ display:grid; grid-template-columns:auto 1fr; gap:5px 12px; margin:6px 0 12px; }
+.skillgrid dt{ font-family:var(--font-mono); color:var(--gold); font-weight:700; }
+.skillgrid dd{ margin:0; color:var(--paper-dim); }
+.calc-note{ font-size: 11.5px; color: var(--paper-dim); opacity:.75; margin-top: 12px; line-height: 1.5; }
+
+:root{ --calc-good:#6f9b6a; --calc-mid:#c9a13f; --calc-bad:#b6503f; }
+
+@media (max-width: 860px){
+  .calc-layout{ grid-template-columns: 1fr; }
+}
+@media (max-width: 420px){ .calc-controls{ grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Codex&nbsp;of…</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="mortals.html">Mortals</a>
+      <a href="heroes.html">Heroes</a>
+      <a href="dust.html">Dust</a>
+      <a href="paragraphs.html">Параграфы</a>
+      <a href="news.html">Новости</a>
+      <a href="calculator.html">Калькулятор</a>
+      <button class="tweaks-btn" type="button" title="Настройки стиля" aria-label="Настройки стиля">◇</button>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+
+  <header class="page-head">
+    <div>
+      <div class="crumbs"><a href="index.html">Главная</a> &nbsp;/&nbsp; Инструменты</div>
+      <h1><span class="num">TOOL · 01</span> Калькулятор броска</h1>
+      <p style="color:var(--paper-dim); margin-top:10px; max-width: 60ch;">
+        Точная вероятность успеха с учётом навыка и стресса — по правилам <a href="mortals.html">Codex of Mortals</a>.
+      </p>
+    </div>
+    <div class="page-meta">
+      <div>NAD6 + XED6</div>
+      <div>ПРОТИВ СЛОЖНОСТИ</div>
+    </div>
+  </header>
+
+  <div class="calc-layout">
+    <div class="calc-col">
+      <div class="calc-panel">
+        <div class="ptitle">Параметры броска</div>
+        <div class="calc-controls">
+          <div class="calc-field">
+            <label>AD6</label>
+            <div class="stepper">
+              <button type="button" onclick="step('val-ad6',-1)">−</button>
+              <span class="val" id="val-ad6">2</span>
+              <button type="button" onclick="step('val-ad6',1)">+</button>
+            </div>
+            <div class="calc-hint">потрачено на бросок, макс 4</div>
+          </div>
+          <div class="calc-field">
+            <label>ED6</label>
+            <div class="stepper">
+              <button type="button" onclick="step('val-ed6',-1)">−</button>
+              <span class="val" id="val-ed6">3</span>
+              <button type="button" onclick="step('val-ed6',1)">+</button>
+            </div>
+            <div class="calc-hint">добор, лимит = подготовка</div>
+          </div>
+          <div class="calc-field">
+            <label>Навык</label>
+            <select id="skill">
+              <option value="0">0 — только 6, без взрыва</option>
+              <option value="1" selected>1 — только 6</option>
+              <option value="2">2 — 5+</option>
+              <option value="3">3 — 4+</option>
+              <option value="4">4 — 3+</option>
+              <option value="5">5 — 2+</option>
+            </select>
+            <div class="calc-hint">что считается успехом</div>
+          </div>
+          <div class="calc-field">
+            <label>Стресс</label>
+            <div class="stepper">
+              <button type="button" onclick="step('val-stress',-1)">−</button>
+              <span class="val" id="val-stress">0</span>
+              <button type="button" onclick="step('val-stress',1)">+</button>
+            </div>
+            <div class="calc-hint">до 6; съедает / взрывает</div>
+          </div>
+        </div>
+        <div class="calc-field difffield">
+          <label>Сложность (нужно набрать LV)</label>
+          <input type="number" id="difficulty" min="0" max="999" value="4" placeholder="например, 4">
+          <div class="presets" id="presets"></div>
+        </div>
+      </div>
+
+      <div class="calc-panel">
+        <div class="ptitle">Гонка счётчиков</div>
+        <div class="calc-controls">
+          <div class="calc-field">
+            <label>Счётчик цели (нужно заполнить)</label>
+            <div class="stepper">
+              <button type="button" onclick="stepRace('capGood',-1)">−</button>
+              <span class="val" id="val-capGood">6</span>
+              <button type="button" onclick="stepRace('capGood',1)">+</button>
+            </div>
+            <div class="calc-hint">напр. «Доводы», «Погоня», «Разработка»</div>
+          </div>
+          <div class="calc-field">
+            <label>Счётчик срыва (допустимо провалов)</label>
+            <div class="stepper">
+              <button type="button" onclick="stepRace('capBad',-1)">−</button>
+              <span class="val" id="val-capBad">3</span>
+              <button type="button" onclick="stepRace('capBad',1)">+</button>
+            </div>
+            <div class="calc-hint">напр. «Раздражение», «Тревога»</div>
+          </div>
+        </div>
+        <div class="racecard racecard-sep">
+          <div class="result-num rn-sm" id="raceResultPct">—</div>
+          <div style="min-width:0;">
+            <div class="result-label" style="margin-top:0;">Шанс заполнить цель раньше</div>
+            <div class="result-meta">Шанс на попытку: <b id="raceP">—</b> &nbsp;·&nbsp; среднее число попыток: <b id="raceExpRolls">—</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-col">
+      <div class="calc-panel">
+        <div class="ptitle">Результат</div>
+        <div class="result-num" id="resultPct">—</div>
+        <div class="result-label">Шанс, что действие проходит</div>
+        <div class="result-meta">Пул: <b id="poolOut">—</b> &nbsp;·&nbsp; средний LV: <b id="avgOut">—</b></div>
+        <div class="zones">
+          <div class="zonerow"><span class="zdot" style="background:var(--calc-good)"></span><span class="zname">Чистый успех <span class="zhint">LV ≥ сложности</span></span><b class="zpct" id="zClean">—</b></div>
+          <div class="zonerow"><span class="zdot" style="background:var(--calc-mid)"></span><span class="zname">Успех с отягощением <span class="zhint">больше половины, но меньше нужного</span></span><b class="zpct" id="zBurden">—</b></div>
+          <div class="zonerow"><span class="zdot" style="background:var(--paper-dim)"></span><span class="zname">Не получилось <span class="zhint">половина и меньше, или пусто без единиц</span></span><b class="zpct" id="zNotWork">—</b></div>
+          <div class="zonerow"><span class="zdot" style="background:var(--calc-bad)"></span><span class="zname">Провал <span class="zhint">0 успехов и есть хотя бы одна единица</span></span><b class="zpct" id="zProval">—</b></div>
+        </div>
+      </div>
+
+      <div class="calc-panel memo">
+        <div class="ptitle" style="margin-bottom:8px;">Памятка</div>
+        <p><b>Пул</b> = AD6 + ED6.</p>
+        <p><b>Навык</b> — порог успеха:</p>
+        <dl class="skillgrid">
+          <dt>0</dt><dd>только 6, не взрываются</dd>
+          <dt>1</dt><dd>только 6, могут взрываться</dd>
+          <dt>2</dt><dd>5 и выше</dd>
+          <dt>3</dt><dd>4 и выше</dd>
+          <dt>4</dt><dd>3 и выше</dd>
+          <dt>5</dt><dd>2 и выше</dd>
+        </dl>
+        <p><b>Стресс S</b>: до S единиц съедают успехи, затем до S шестёрок дают по 2 LV. FLAX (7-й уровень) здесь не считается.</p>
+        <p><b>Зоны исхода</b> по итоговому LV (N — сложность): ≥ N — успех; больше N/2 — с отягощением; ≤ N/2 — не вышло; 0 успехов и есть единица — провал.</p>
+        <p class="calc-note" id="raceSourceNote">Гонка использует «шанс, что действие проходит» как вероятность на одну попытку.</p>
+      </div>
+    </div>
+
+    <div id="dist" style="display:none"></div>
+  </div>
+</main>
+
+<footer class="foot">
+  <span>Codex&nbsp;of…&nbsp;· Калькулятор броска</span>
+  <span>Черновик системы</span>
+  <span><a href="mortals.html">Правила</a> · <a href="index.html">К указателю</a></span>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+const presetList = [
+  ["Простое", 1], ["Средне", 2], ["Выше среднего", 3], ["Сложно", 4],
+  ["Очень сложно", 6], ["Запредельно", 8], ["Невероятно", 10]
+];
+const presetsEl = document.getElementById('presets');
+presetList.forEach(([name, val]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'preset-btn'; b.textContent = name + ' (' + val + ')';
+  b.onclick = () => { document.getElementById('difficulty').value = val; render(); };
+  presetsEl.appendChild(b);
+});
+
+const stepperLimits = { 'val-ad6': [1,4], 'val-ed6': [0,5], 'val-stress': [0,6] };
+const raceLimits = { capGood: [1,30], capBad: [1,30] };
+function stepRace(id, delta){
+  const el = document.getElementById('val-' + id);
+  const [min, max] = raceLimits[id];
+  let v = parseInt(el.textContent || '0', 10) + delta;
+  v = Math.max(min, Math.min(max, v));
+  el.textContent = v;
+  renderRace();
+}
+function step(id, delta){
+  const el = document.getElementById(id);
+  const [min, max] = stepperLimits[id];
+  let v = parseInt(el.textContent || '0', 10) + delta;
+  v = Math.max(min, Math.min(max, v));
+  el.textContent = v;
+  render();
+}
+document.getElementById('difficulty').addEventListener('input', render);
+document.getElementById('skill').addEventListener('change', render);
+
+let logFact = [0];
+function ensureLogFact(n){
+  for(let i = logFact.length; i <= n; i++) logFact.push(logFact[i-1] + Math.log(i));
+}
+
+function skillThreshold(skill){
+  const map = {0:6, 1:6, 2:5, 3:4, 4:3, 5:2};
+  return map[skill];
+}
+
+function computeDistribution(pool, threshold, stress, allowExplode){
+  ensureLogFact(pool);
+  const dist = {};
+  let provalProb = 0;
+  const counts = [0,0,0,0,0,0,0];
+  function recurse(face, remaining){
+    if(face === 6){
+      counts[6] = remaining;
+      const logP = logFact[pool] - counts.slice(1).reduce((s,c)=>s+logFact[c],0) - pool*Math.log(6);
+      const p = Math.exp(logP);
+      let ones = counts[1];
+      let onesToUse = Math.min(stress, ones);
+      const succ = {};
+      for(let v = threshold; v <= 6; v++) succ[v] = counts[v];
+      let rem = onesToUse;
+      for(let v = threshold; v <= 6 && rem > 0; v++){
+        const take = Math.min(rem, succ[v]);
+        succ[v] -= take;
+        rem -= take;
+      }
+      const sixesLeft = succ[6] || 0;
+      const explode = allowExplode ? Math.min(stress, sixesLeft) : 0;
+      let total = 0;
+      for(let v = threshold; v <= 6; v++) total += succ[v];
+      const lv = total + explode;
+      dist[lv] = (dist[lv] || 0) + p;
+      if(lv === 0 && counts[1] >= 1) provalProb += p;
+      return;
+    }
+    for(let c = 0; c <= remaining; c++){
+      counts[face] = c;
+      recurse(face+1, remaining - c);
+    }
+  }
+  recurse(1, pool);
+  return { dist, provalProb };
+}
+
+function render(){
+  const ad6 = parseInt(document.getElementById('val-ad6').textContent || '0', 10);
+  const ed6 = parseInt(document.getElementById('val-ed6').textContent || '0', 10);
+  const skill = parseInt(document.getElementById('skill').value, 10);
+  const stress = parseInt(document.getElementById('val-stress').textContent || '0', 10);
+  let difficulty = parseInt(document.getElementById('difficulty').value || '1', 10);
+
+  const pool = ad6 + ed6;
+  document.getElementById('poolOut').textContent = pool + ' костей';
+
+  const presetBtns = presetsEl.querySelectorAll('.preset-btn');
+  const rawDiff = parseInt(document.getElementById('difficulty').value || '1', 10);
+  presetBtns.forEach((b, i) => b.classList.toggle('active', presetList[i][1] === rawDiff));
+
+  const setZones = (clean, burden, notWork, proval) => {
+    document.getElementById('zClean').textContent = (clean*100).toFixed(1) + '%';
+    document.getElementById('zBurden').textContent = (burden*100).toFixed(1) + '%';
+    document.getElementById('zNotWork').textContent = (notWork*100).toFixed(1) + '%';
+    document.getElementById('zProval').textContent = (proval*100).toFixed(1) + '%';
+  };
+
+  if(pool <= 0){
+    document.getElementById('resultPct').textContent = '0%';
+    document.getElementById('resultPct').style.color = 'var(--calc-bad)';
+    document.getElementById('avgOut').textContent = '0';
+    setZones(0, 0, 1, 0);
+    document.getElementById('dist').innerHTML = '';
+    lastSuccessProb = 0;
+    renderRace();
+    return;
+  }
+
+  const threshold = skillThreshold(skill);
+  const { dist, provalProb } = computeDistribution(pool, threshold, stress, skill !== 0);
+
+  const half = difficulty / 2;
+  let pClean = 0, pBurden = 0, pLowOrZero = 0;
+  let avg = 0;
+  let maxLv = 0;
+  Object.keys(dist).forEach(k => {
+    const lv = parseInt(k, 10);
+    if(lv > maxLv) maxLv = lv;
+    avg += lv * dist[k];
+    if(lv >= difficulty) pClean += dist[k];
+    else if(lv > half) pBurden += dist[k];
+    else pLowOrZero += dist[k];
+  });
+  const pProval = provalProb;                 // LV=0 и есть единица
+  const pNotWork = pLowOrZero - pProval;      // всё остальное «не получилось» (включая LV=0 без единиц)
+  const pPass = pClean + pBurden;             // действие проходит
+
+  const pctEl = document.getElementById('resultPct');
+  pctEl.textContent = Math.round(pPass * 100) + '%';
+  pctEl.style.color = pPass >= 0.5 ? 'var(--calc-good)' : (pPass >= 0.25 ? 'var(--calc-mid)' : 'var(--calc-bad)');
+  document.getElementById('avgOut').textContent = avg.toFixed(2) + ' LV';
+
+  setZones(pClean, pBurden, pNotWork, pProval);
+
+  lastSuccessProb = pPass;
+
+  const distEl = document.getElementById('dist');
+  distEl.innerHTML = '';
+  const maxP = Math.max(...Object.values(dist));
+  for(let lv = 0; lv <= maxLv; lv++){
+    const p = dist[lv] || 0;
+    if(p < 0.001 && lv > difficulty + 3) continue;
+    const row = document.createElement('div');
+    row.className = 'distrow';
+    const widthPct = maxP > 0 ? (p / maxP * 100) : 0;
+    row.innerHTML =
+      '<div class="lvlabel">' + lv + '</div>' +
+      '<div class="bar-track"><div class="bar-fill' + (lv >= difficulty ? ' hit' : '') + '" style="width:' + widthPct.toFixed(1) + '%"></div></div>' +
+      '<div class="pct">' + (p*100).toFixed(1) + '%</div>';
+    distEl.appendChild(row);
+  }
+
+  renderRace();
+}
+
+let lastSuccessProb = 0;
+
+function computeRace(p, capGood, capBad){
+  // DP: probWin[good][bad], expRolls[good][bad]
+  const probWin = Array.from({length: capGood+1}, () => new Array(capBad+1).fill(0));
+  const expRolls = Array.from({length: capGood+1}, () => new Array(capBad+1).fill(0));
+  for(let good = capGood; good >= 0; good--){
+    for(let bad = capBad; bad >= 0; bad--){
+      if(good >= capGood){ probWin[good][bad] = 1; expRolls[good][bad] = 0; continue; }
+      if(bad >= capBad){ probWin[good][bad] = 0; expRolls[good][bad] = 0; continue; }
+      const pw = p*probWin[good+1][bad] + (1-p)*probWin[good][bad+1];
+      const er = 1 + p*expRolls[good+1][bad] + (1-p)*expRolls[good][bad+1];
+      probWin[good][bad] = pw;
+      expRolls[good][bad] = er;
+    }
+  }
+  return { winProb: probWin[0][0], expRolls: expRolls[0][0] };
+}
+
+function renderRace(){
+  const capGood = parseInt(document.getElementById('val-capGood').textContent || '1', 10);
+  const capBad = parseInt(document.getElementById('val-capBad').textContent || '1', 10);
+  const p = lastSuccessProb;
+
+  document.getElementById('raceP').textContent = Math.round(p*100) + '%';
+
+  if(p <= 0 || p >= 1){
+    const pctEl = document.getElementById('raceResultPct');
+    const win = p >= 1 ? 100 : 0;
+    pctEl.textContent = win + '%';
+    pctEl.style.color = win >= 50 ? 'var(--calc-good)' : 'var(--calc-bad)';
+    document.getElementById('raceExpRolls').textContent = '—';
+    return;
+  }
+
+  const { winProb, expRolls } = computeRace(p, capGood, capBad);
+  const pctEl = document.getElementById('raceResultPct');
+  pctEl.textContent = Math.round(winProb*100) + '%';
+  pctEl.style.color = winProb >= 0.5 ? 'var(--calc-good)' : (winProb >= 0.25 ? 'var(--calc-mid)' : 'var(--calc-bad)');
+  document.getElementById('raceExpRolls').textContent = expRolls.toFixed(2);
+}
+
+render();
+</script>
+</body>
+</html>
